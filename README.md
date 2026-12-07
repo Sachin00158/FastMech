@@ -1,174 +1,221 @@
-# FastMech
-FastMech - On-Road Mechanic Finder & Breakdown Assistance
+# 🚗 FastMech – On-Road Mechanic Finder & Breakdown Assistance
 
+FastMech is a full-stack web application designed to connect stranded vehicle owners with nearby mechanics. It helps users discover nearby garages, request roadside assistance, track service requests, and manage repair payments through a single platform.
 
-Project Overview
+The application uses location-based services to simplify finding mechanical assistance, especially when users experience vehicle breakdowns in unfamiliar locations.
 
-RoadFix (FastMech) is a full-stack web application designed to connect stranded vehicle owners with nearby mechanics in real-time. It solves the critical problem of vehicle breakdowns in unfamiliar locations by providing a seamless platform for booking, tracking, and paying for on-road mechanical services.
+---
 
-Key Features
+## ✨ Features
 
-Live Geolocation Tracking: Uses GPS to detect the user's exact location and displays it on an interactive map (OpenStreetMap).
+### 👤 Customer Features
 
-Nearby Mechanic Finder: Fetches real mechanic data from OpenStreetMap (Overpass API) within a 5km radius, sorted by distance.
+- **Phone Authentication:** Secure user login using Firebase Phone Authentication (OTP).
+- **Live Location Detection:** Detects the user's current GPS location.
+- **Nearby Mechanic Finder:** Discovers nearby garages and mechanic locations using OpenStreetMap and Overpass API.
+- **Service Booking:** Book mechanics based on vehicle type, required service, and availability.
+- **SOS Assistance:** Request emergency roadside assistance with a single action.
+- **Booking Tracking:** Monitor booking progress and service status.
+- **Digital Payments:** Generate dynamic UPI QR codes for payments.
+- **Invoice Generation:** Generate, print, and download digital invoices.
+- **Mechanic Reviews:** Rate mechanics and share service feedback.
 
-Smart Booking System: Allows users to select vehicle type (2-Wheeler/4-Wheeler), specific services, and a preferred mechanic.
+### 🔧 Mechanic Features
 
-Mechanic Dashboard: Mechanics receive real-time service requests, can accept/reject them, and update job status (In-Progress/Completed).
+- **Mechanic Dashboard:** Manage incoming service requests.
+- **Request Management:** Accept or reject customer requests.
+- **Job Status Updates:** Update service progress from accepted to completed.
+- **Dynamic Billing:** Generate repair bills with custom amounts and notes.
+- **Customer Details:** View relevant booking and customer information.
 
-Dynamic Billing: Mechanics can generate a final bill with custom amounts and notes after inspecting the vehicle.
+### 🗺️ Location & Mapping
 
-Secure Authentication: Robust login system using Firebase Phone Authentication (OTP).
+- Interactive maps powered by Leaflet.js.
+- OpenStreetMap integration.
+- GPS-based user location detection.
+- Nearby garage discovery using Overpass API.
+- Distance-based mechanic discovery.
 
-Digital Payments: Integrated dynamic UPI QR Code generation for seamless online payments.
+---
 
-Invoice Generation: Automatic digital invoice creation with print/download PDF options.
+## 🛠️ Technology Stack
 
-SOS Emergency Alert: One-click emergency button for immediate high-priority assistance.
+| Component | Technology | Purpose |
+|---|---|---|
+| Frontend | HTML5, CSS3, JavaScript | User interface and application logic |
+| Backend | Node.js, Express.js | REST APIs and server-side logic |
+| Database | MongoDB, Mongoose | Data storage and database operations |
+| Authentication | Firebase Authentication | Phone number OTP verification |
+| Maps | Leaflet.js | Interactive map rendering |
+| Map Data | OpenStreetMap | Map tiles and geographic data |
+| Location Search | Overpass API | Nearby garage discovery |
+| Real-time Communication | Socket.IO | Real-time service request updates |
+| Payments | UPI QR Code API | Dynamic payment QR generation |
 
-Technology Stack
+---
 
-Component
+## 📁 Project Structure
 
-Technology Used
-
-Purpose
-
-Frontend
-
-HTML5, CSS3, JavaScript (Vanilla)
-
-User Interface, Responsive Design, DOM Manipulation
-
-Backend
-
-Node.js, Express.js
-
-REST API, Server-side Logic, Routing
-
-Database
-
-MongoDB
-
-Storing Users, Mechanics, and Booking Records
-
-Authentication
-
-Firebase Auth
-
-Secure Phone Number (OTP) Login
-
-Maps & Location
-
-Leaflet.js, OpenStreetMap API
-
-Rendering Maps, Geocoding, Reverse Geocoding
-
-Data Source
-
-Overpass API
-
-Fetching real-world mechanic locations
-
-Payments
-
-QR Server API
-
-Generating dynamic UPI payment QR codes
-
-Installation & Setup Guide
-
-Follow these steps to run the project locally on your machine.
-
-Prerequisites
-
-Node.js installed (v14 or higher).
-
-MongoDB installed and running locally.
-
-A code editor (like VS Code).
-
-Step 1: Clone the Repository
-
-git clone [https://github.com/your-username/roadfix.git](https://github.com/your-username/roadfix.git)
-cd roadfix
-
-
-Step 2: Backend Setup
-
-Navigate to the backend folder:
-
-cd backend
-
-
-Install dependencies:
-
-npm install express cors mongoose
-
-
-Start the server:
-
-node index.js
-
-
-You should see: Backend listening on http://localhost:3000
-
-Step 3: Frontend Setup
-
-Go back to the main project folder.
-
-Open index.html in your browser (Double-click or use Live Server).
-
- How to Use
-
-1. Customer Flow
-
-Login: Enter your mobile number. Use the test number 8767348986 and OTP 123456 for instant login.
-
-Find Mechanic: Click "Find Nearby Mechanics". The app will show your location and a list of nearby garages sorted by distance.
-
-Book: Select a garage, choose your vehicle type and service, and click "Confirm Booking".
-
-Track: View your booking status on the dashboard (Pending -> Accepted -> In-Progress).
-
-Pay: Once the job is done, click "Pay Now". Scan the QR code or choose Cash.
-
-Review: Download your invoice and rate the mechanic.
-
-2. Mechanic Flow
-
-Login: Log in as a mechanic using a registered number.
-
-Dashboard: View incoming requests with customer details and location.
-
-Action: Accept or Reject requests.
-
-Job Management: Click "Start Job" when you arrive, and "Complete Job" when finished.
-
-Billing: Enter the final repair cost and notes to generate the bill for the customer.
-
-📂 Project Structure
-
-RoadFix/
+```text
+FastMech/
+│
 ├── backend/
-│   ├── index.js            # Main Server File (API Routes & DB Connection)
-│   ├── node_modules/       # Backend Dependencies
-│   └── package.json        # Backend Config
-├── index.html              # Main UI File (Login, Dashboards, Maps)
-├── style.css               # Styling & Responsive Design
-├── app.js                  # Frontend Logic (Firebase, Maps, Fetch API)
-├── mechanic_app_data.json  # Static Data (Vehicles & Services list)
-└── README.md               # Project Documentation
+│   ├── server.js
+│   ├── package.json
+│   └── node_modules/
+│
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   ├── app.js
+│   └── mechanic_app_data.json
+│
+├── .env
+├── .gitignore
+└── README.md
+```
 
+---
 
-Future Scope
+## ⚙️ Installation & Setup
 
-Live Tracking: Real-time movement tracking of the mechanic on the map.
+### Prerequisites
 
-Chat System: In-app chat between customer and mechanic.
+Make sure you have the following installed:
 
-Admin Panel: A web portal to manage users and verifications.
+- Node.js (v14 or higher)
+- npm
+- MongoDB (local installation or MongoDB Atlas)
+- Git
 
-Payment Gateway: Full integration with Razorpay/Stripe for credit card payments.
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/FastMech.git
+
+cd FastMech
+```
+
+### 2. Install Dependencies
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Install the required packages:
+
+```bash
+npm install
+```
+
+If dependencies are not already listed in `package.json`, install:
+
+```bash
+npm install express mongoose cors dotenv socket.io
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the backend directory:
+
+```env
+PORT=3000
+
+MONGO_URI=your_mongodb_connection_string
+
+GOOGLE_MAPS_KEY=
+
+SEED_LAT=19.8762
+SEED_LNG=75.3433
+```
+
+Replace the MongoDB connection string with your local MongoDB URI or MongoDB Atlas connection string.
+
+**Important:** Never commit your `.env` file or expose database credentials in a public repository.
+
+### 4. Start the Backend Server
+
+```bash
+node server.js
+```
+
+Expected output:
+
+```text
+Running on http://localhost:3000
+```
+
+### 5. Launch the Frontend
+
+If the frontend is served through Express static middleware, open:
+
+```text
+http://localhost:3000
+```
+
+Alternatively, use VS Code Live Server if your frontend is configured to run independently.
+
+---
+
+## 🚀 How to Use
+
+### Customer Workflow
+
+1. Log in using your registered mobile number.
+2. Allow location access.
+3. Discover nearby mechanics.
+4. Select a mechanic and required service.
+5. Submit a booking or SOS request.
+6. Track the service request.
+7. Complete payment using the available payment options.
+8. Generate your invoice and submit a review.
+
+### Mechanic Workflow
+
+1. Log in using a registered mechanic account.
+2. Access the mechanic dashboard.
+3. View incoming service requests.
+4. Accept or reject requests.
+5. Update the job status.
+6. Enter repair charges and additional notes.
+7. Generate the final customer bill.
+
+---
+
+## 🔮 Future Enhancements
+
+The following improvements can extend the application's capabilities:
+
+- **Live Mechanic Tracking:** Track the mechanic's real-time movement during service.
+- **In-App Chat:** Enable direct communication between customers and mechanics.
+- **Admin Dashboard:** Manage users, mechanics, bookings, and service complaints.
+- **Payment Gateway Integration:** Integrate Razorpay or Stripe for verified online payments.
+- **Mechanic Verification:** Introduce identity and business verification.
+- **Push Notifications:** Notify users about booking updates and mechanic arrivals.
+- **AI-Powered Assistance:** Introduce an AI-based vehicle troubleshooting assistant.
+
+---
+
+## 🎯 Project Objective
+
+The primary objective of FastMech is to make roadside mechanical assistance more accessible by combining location-based discovery, service booking, real-time communication, and digital billing into one platform.
+
+The project demonstrates practical implementation of full-stack web development, REST API integration, database management, authentication, and geolocation services.
+
+---
+
+---
+
+## 👨‍💻 Authors
+
+This project was collaboratively developed by:
+
+- **Sachin Patekar**
+- **Reshma Parate**
+- **Afnan Khan**
+- **Shubham Kakde**
+
 
 
